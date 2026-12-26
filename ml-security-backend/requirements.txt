@@ -1,9 +1,6 @@
 Flask
 flask-cors
-torch
-adversarial-robustness-toolbox
-pillow
+numpy
 packaging
-torchvision
-numba
-pandas
+torch
+datasets

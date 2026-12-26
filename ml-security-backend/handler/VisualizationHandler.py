@@ -13,7 +13,16 @@ class VisualizationHandler:
         attack_instance = context.get("attack_instance")
         dataset_name = context.get("dataset", "cifar10")
         
-        if x_test is None or model_wrapper is None:
+        if x_test is None or model_wrapper is None or len(x_test) == 0:
+            context["visualizations"] = []
+            return
+
+        if (
+            not isinstance(x_test, torch.Tensor)
+            or not hasattr(model_wrapper, "model")
+            or model_wrapper.model is None
+        ):
+            context["visualizations"] = []
             return
 
         model = model_wrapper.model
@@ -61,10 +70,18 @@ class VisualizationHandler:
             #residual[:, mask] = poisoned_img[0][:, mask]
 
             if pred_poisoned == attack_instance.target_label and pred_clean != pred_poisoned:
+                try:
+                    source_image = Visualizer.tensor_to_base64(original_img[0])
+                    poisoned_image = Visualizer.tensor_to_base64(poisoned_img[0])
+                    residual_image = Visualizer.tensor_to_base64(residual)
+                except ImportError:
+                    context["visualizations"] = []
+                    return
+
                 visualizations.append({
-                    "source_image": Visualizer.tensor_to_base64(original_img[0]),
-                    "poisoned_image": Visualizer.tensor_to_base64(poisoned_img[0]),
-                    "residual_image": Visualizer.tensor_to_base64(residual),
+                    "source_image": source_image,
+                    "poisoned_image": poisoned_image,
+                    "residual_image": residual_image,
                     "source_label": int(original_label),
                     "prediction_clean": int(pred_clean),
                     "prediction_poisoned": int(pred_poisoned),

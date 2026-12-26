@@ -28,7 +28,11 @@ export default function DatasetSelect({ datasets }: { datasets: DatasetInfo[] })
     const handler = setTimeout(() => {
       const term = search.toLowerCase()
       setFiltered(
-        datasets.filter((d) => d.name.toLowerCase().includes(term))
+        datasets.filter(
+          (d) =>
+            d.name.toLowerCase().includes(term) ||
+            d.display_name.toLowerCase().includes(term)
+        )
       )
     }, 200)
     return () => clearTimeout(handler)

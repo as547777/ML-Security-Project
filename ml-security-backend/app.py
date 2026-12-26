@@ -1,7 +1,7 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS, cross_origin
 
-from context.plugin_loader import load_plugins
+from context.plugin_loader import get_app_mode, load_plugins
 from context.AppContext import AppContext
 
 from handler.AttackHandler import AttackHandler
@@ -21,11 +21,12 @@ import model as model_pkg
 import metric as metric_pkg
 from utils.dict_to_list import dict_to_list
 
-load_plugins(attack_pkg)
-load_plugins(defence_pkg)
-load_plugins(dataset_pkg)
-load_plugins(model_pkg)
-load_plugins(metric_pkg)
+app_mode = get_app_mode()
+load_plugins(attack_pkg, app_mode=app_mode)
+load_plugins(defence_pkg, app_mode=app_mode)
+load_plugins(dataset_pkg, app_mode=app_mode)
+load_plugins(model_pkg, app_mode=app_mode)
+load_plugins(metric_pkg, app_mode=app_mode)
 
 appContext= AppContext()
 app=Flask(__name__)
@@ -110,7 +111,7 @@ def run():
 
     response = {
         "metrics": results.get("metrics",{}),
-        "visualizations": context.get("visualizations", [])
+        "visualizations": results.get("visualizations") or []
     }
     return jsonify(response)
 

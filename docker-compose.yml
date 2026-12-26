@@ -2,6 +2,10 @@ services:
   backend:
     build:
       context: ./ml-security-backend
+      args:
+        INSTALL_IMAGE_DEPS: ${INSTALL_IMAGE_DEPS:-false}
+    environment:
+      - APP_MODE=${APP_MODE:-text}
     ports:
       - "5000:5000"
     volumes:

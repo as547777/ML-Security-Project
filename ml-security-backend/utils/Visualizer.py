@@ -1,6 +1,5 @@
 import base64
 from io import BytesIO
-from torchvision.transforms import ToPILImage
 import torch
 
 class Visualizer:
@@ -15,6 +14,7 @@ class Visualizer:
             tensor = tensor.squeeze(0)
             
         # Pretvorba u PIL Image
+        from torchvision.transforms import ToPILImage
         to_pil = ToPILImage()
         img = to_pil(tensor)
         

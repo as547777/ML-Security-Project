@@ -172,3 +172,25 @@ After the installation is complete, start the backend server:
 ```bash
 python app.py
 ```
+
+By default the backend runs in NLP-only mode (`APP_MODE=text`) and skips image plugins, using only the core dependencies in `requirements.txt`. Optional image dependencies are listed in `requirements-image.txt`.
+
+### Docker Setup
+
+Run the project in default NLP-only mode (CPU PyTorch, lightweight image):
+
+```bash
+docker compose up --build
+```
+
+To include image datasets, models, attacks, and defenses in Docker, enable both `INSTALL_IMAGE_DEPS=true` and `APP_MODE=all`:
+
+```bash
+INSTALL_IMAGE_DEPS=true APP_MODE=all docker compose up --build
+```
+
+On PowerShell:
+
+```powershell
+$env:INSTALL_IMAGE_DEPS="true"; $env:APP_MODE="all"; docker compose up --build
+```
